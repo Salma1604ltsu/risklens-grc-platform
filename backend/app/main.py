@@ -23,7 +23,7 @@ allowed_origins = [
     origin.strip()
     for origin in os.getenv(
         "CORS_ORIGINS",
-        "http://localhost:5173,http://localhost:3000"
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000"
     ).split(",")
     if origin.strip()
 ]
@@ -55,3 +55,4 @@ def health():
 @app.get("/api/v1/risk/calculate", tags=["risk"])
 def calculate_risk_score(likelihood: int = Query(ge=1, le=5), impact: int = Query(ge=1, le=5)):
     return calculate_risk(likelihood, impact)
+
