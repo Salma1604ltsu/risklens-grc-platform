@@ -24,7 +24,7 @@ class RegisterRequest(BaseModel):
 @router.post("/register")
 def register(payload: RegisterRequest, db: Session = Depends(get_db)):
     try:
-        if payload.role not in {"admin", "grc_manager", "analyst", "auditor"}:
+        if payload.role != "analyst":
             raise HTTPException(status_code=400, detail="Invalid role")
 
         if db.query(User).filter(User.email == payload.email).first():
