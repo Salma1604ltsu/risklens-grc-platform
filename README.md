@@ -1,58 +1,22 @@
 # RiskLens GRC
 
-Automated Cybersecurity Risk & Compliance Management Platform.
+FastAPI, PostgreSQL and React lab for tracking security risks, evidence and remediation. Use synthetic records in an isolated development environment.
 
-RiskLens is a portfolio-grade GRC application for managing assets, cybersecurity risks, controls, compliance requirements, evidence, audits, vendors, and remediation activities in one place.
+## Local walkthrough
 
-## Project Goals
+1. Start Docker and run `docker compose up --build` from the repository root. Check http://localhost:8000/health after PostgreSQL is ready.
+2. In a separate terminal run `cd frontend`, `npm install` and `npm run dev`. The default API is http://localhost:8000. Set VITE_API_URL for another backend.
+3. Register a test analyst. Open Assets, add a sample asset and note the generated ID. Use that ID in Risk Register with likelihood and impact from 1 to 5.
+4. Create a remediation using the risk ID. Add an evidence reference, check your audit activity and refresh the dashboard. Evidence records store references, not file contents.
+5. With a separately provisioned manager account, create compliance requirements and controls and review the risk and compliance report. Test the frontend build with `npm run build`.
 
-- Centralize organizational cyber risk information
-- Calculate inherent and residual risk consistently
-- Map risks and controls to common security frameworks
-- Track evidence and remediation
-- Support audit-ready workflows
-- Provide role-based access through a REST API
+## Access and scope
 
-## Planned Stack
+Self-registration creates analysts only. Analysts can add assets, risks, evidence and remediations. Managers and administrators also manage controls and requirements. Auditors, managers and admins can see reports and the broader audit log. Record creation is logged in the same transaction.
 
-- Backend: Python, FastAPI
-- Database: PostgreSQL
-- Frontend: React, Tailwind CSS
-- Authentication: JWT + RBAC
-- API documentation: OpenAPI
-- Deployment: Docker
-- CI: GitHub Actions
-
-## Risk Model
-
-Risk score is calculated using:
-
-**Risk Score = Likelihood × Impact**
-
-Both likelihood and impact use a 1-5 scale.
-
-The platform will also calculate residual risk after considering control effectiveness.
-
-## Security & Safety
+The UI supports creation, lists and filtering. Vendor management, editing existing records, deletion and full deployment testing remain outside this version. Do not use the development setup with real organizational data.
 
 RiskLens is a defensive GRC application. It does not perform exploitation. Any security testing integrations will be restricted to systems for which the operator has explicit authorization.
-
-## Development Roadmap
-
-- [x] Repository initialization
-- [ ] Project architecture
-- [ ] Database models
-- [ ] Risk calculation engine
-- [ ] FastAPI backend
-- [ ] Authentication and RBAC
-- [ ] Asset and risk management
-- [ ] Control and compliance management
-- [ ] Evidence and audit management
-- [ ] Vendor risk management
-- [ ] React dashboard
-- [ ] Docker deployment
-- [ ] CI pipeline
-- [ ] Automated tests
 
 ## License
 
