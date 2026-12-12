@@ -21,3 +21,7 @@ RiskLens is a defensive GRC application. It does not perform exploitation. Any s
 ## License
 
 MIT
+
+## Risk engine checks
+
+From `backend`, run `python -m unittest discover -s tests -p test_risk_boundaries.py` to verify the 5 × 5 matrix, severity transitions and invalid values. These tests require only Python.
