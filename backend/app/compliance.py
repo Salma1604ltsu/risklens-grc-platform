@@ -1,3 +1,4 @@
+from app.audit import write_audit
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, Field
@@ -25,7 +26,10 @@ class ControlCreate(BaseModel):
 @router.post("/requirements")
 def create_requirement(payload: RequirementCreate, db: Session = Depends(get_db), user=Depends(require_roles("admin", "grc_manager"))):
     item = ComplianceRequirement(**payload.model_dump())
-    db.add(item); db.commit(); db.refresh(item)
+    db.add(item)
+    db.flush()
+    write_audit(db, user, "create", type(item).__name__, item.id)
+    db.refresh(item)
     return item
 
 @router.get("/requirements")
@@ -40,7 +44,10 @@ def create_control(payload: ControlCreate, db: Session = Depends(get_db), user=D
     if db.query(Control).filter(Control.control_id == payload.control_id).first():
         raise HTTPException(status_code=409, detail="Control ID already exists")
     item = Control(**payload.model_dump())
-    db.add(item); db.commit(); db.refresh(item)
+    db.add(item)
+    db.flush()
+    write_audit(db, user, "create", type(item).__name__, item.id)
+    db.refresh(item)
     return item
 
 @router.get("/controls")
