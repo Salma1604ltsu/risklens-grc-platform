@@ -1,3 +1,4 @@
+from app.audit import write_audit
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -24,7 +25,10 @@ class RemediationCreate(BaseModel):
 @router.post("/evidence")
 def create_evidence(payload: EvidenceCreate, db: Session = Depends(get_db), user=Depends(get_current_user)):
     item = Evidence(**payload.model_dump())
-    db.add(item); db.commit(); db.refresh(item)
+    db.add(item)
+    db.flush()
+    write_audit(db, user, "create", type(item).__name__, item.id)
+    db.refresh(item)
     return item
 
 @router.get("/evidence")
@@ -39,7 +43,10 @@ def create_remediation(payload: RemediationCreate, db: Session = Depends(get_db)
     if not db.get(Risk, payload.risk_id):
         raise HTTPException(status_code=404, detail="Risk not found")
     item = Remediation(**payload.model_dump())
-    db.add(item); db.commit(); db.refresh(item)
+    db.add(item)
+    db.flush()
+    write_audit(db, user, "create", type(item).__name__, item.id)
+    db.refresh(item)
     return item
 
 @router.get("/remediations")
