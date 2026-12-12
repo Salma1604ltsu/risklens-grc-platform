@@ -22,6 +22,12 @@ def risk_compliance_report(db: Session = Depends(get_db), user=Depends(require_r
     implemented_controls = sum(1 for c in controls if c.status == "Implemented")
     total_controls = len(controls)
 
+    breakdown = {}
+    for req in requirements:
+        counts = breakdown.setdefault(req.framework, {"total": 0, "assessed": 0})
+        counts["total"] += 1
+        counts["assessed"] += int(req.status != "Not Assessed")
+
     return {
         "report": {
             "name": "RiskLens Risk & Compliance Report",
@@ -49,7 +55,7 @@ def risk_compliance_report(db: Session = Depends(get_db), user=Depends(require_r
         "compliance": {
             "total_requirements": total_requirements,
             "assessed_requirements": assessed,
-            "by_framework": {},
+            "by_framework": breakdown,
         },
         "recent_audit_activity": [
             {"action": log.action, "resource_type": log.resource_type, "resource_id": log.resource_id, "user": log.user_email, "created_at": log.created_at.isoformat()}
