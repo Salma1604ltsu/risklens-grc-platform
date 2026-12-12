@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from app.db import Base, engine
 from app.routes import router as grc_router
@@ -53,5 +53,5 @@ def health():
 
 
 @app.get("/api/v1/risk/calculate", tags=["risk"])
-def calculate_risk_score(likelihood: int, impact: int):
+def calculate_risk_score(likelihood: int = Query(ge=1, le=5), impact: int = Query(ge=1, le=5)):
     return calculate_risk(likelihood, impact)
